@@ -1,36 +1,12 @@
-# Marketing-site application
+# Chargerrr marketing site
 
-This is the project boundary for the public company website. Start a new agent from this directory when implementation begins:
+This repository is the public acquisition website for Zappkraft Mobility Private Limited. The first release covers verified EV charging infrastructure content, solution and catalogue routes, and qualified B2B enquiries. ERP operations, live station discovery, OCPP/OCPI operations, and charging-session billing are out of scope.
 
-```text
-/Users/ashishverma/repos/zapkraft/apps/marketing-site
-```
+## Project guidance
 
-## Current status
+- [Repository instructions](AGENTS.md) define product boundaries and engineering rules.
+- [Website requirements](docs/requirements.md) capture release scope and unresolved decisions.
+- [OpenSpec changes](openspec/changes/) hold active proposals, specifications, designs, and tasks. Keep changes focused; archive a change after implementation and acceptance, and update the baseline specs under `openspec/specs/` as appropriate.
+- [Architecture baseline](technology/architecture/README.md) records the intended application structure.
 
-This folder is intentionally an empty project workspace with only this handoff document. No frontend framework, dependencies, source code, design system, copy, or deployment target has been chosen yet.
-
-## Expected project shape
-
-The implementation agent should add only what the selected stack needs. A likely shape is:
-
-```text
-marketing-site/
-├── README.md          Project brief and setup instructions
-├── src/               Application source code
-├── public/            Static assets and SEO files
-├── tests/             Unit and browser tests
-├── package.json       Scripts and dependencies, if the chosen stack uses npm
-└── ...                Framework-specific configuration
-```
-
-## Goal
-
-Build the company’s public marketing website, starting with the landing page and evolving over time into the broader SEO-optimized site.
-
-## Handoff rules
-
-- Confirm the stack and deployment target before adding dependencies.
-- Keep website-specific implementation inside this folder.
-- Record major technical decisions in `technology/architecture/`.
-- Keep company-wide copy, policies, and compliance material in their respective top-level folders.
+Confirm deployment, approved brand/product data, legal and consent requirements, and the backend/CRM lead contract before bootstrapping or integrating the application.
