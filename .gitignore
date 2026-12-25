@@ -35,3 +35,9 @@ pnpm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# Local agent skills and design tooling
+/.agents/skills/
+/.impeccable/
+/.nimbalyst/
+/docs/website-section-map.md
