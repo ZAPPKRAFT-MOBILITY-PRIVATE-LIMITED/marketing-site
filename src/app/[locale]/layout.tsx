@@ -28,7 +28,7 @@ export default async function LocaleLayout({ children, params }: Readonly<{ chil
       <header className="site-header"><nav className="nav wrap" aria-label={locale === "hi" ? "मुख्य नेविगेशन" : "Main navigation"}>
         <Link className="brand" href={`/${locale}`}>CHARGERRR</Link>
         <div className="nav-links">
-          <Link href={`/${locale}/#solutions`}>{t.nav.solutions}</Link><Link href={`/${locale}/ev-chargers`}>{t.nav.chargers}</Link><Link href={`/${locale}/tools`}>{t.nav.tools}</Link><Link href={`/${locale}/investments`}>{t.nav.investments}</Link><Link href={`/${locale}/partners`}>{t.nav.partners}</Link><LanguageSwitcher locale={locale}/><Link className="button" href={`/${locale}/#solutions`}>{locale === "hi" ? "शुरू करें" : "Get started"}<span aria-hidden="true">↗</span></Link>
+          <Link href={`/${locale}/#solutions`}>{t.nav.solutions}</Link><Link href={`/${locale}/ev-chargers`}>{t.nav.chargers}</Link><Link href={`/${locale}/tools`}>{t.nav.tools}</Link><Link href={`/${locale}/investments`}>{t.nav.investments}</Link><Link href={`/${locale}/partners`}>{t.nav.partners}</Link><LanguageSwitcher locale={locale}/><Link className="button" href={`/${locale}/tools/site-assessment`}>{t.hero.primary}<span aria-hidden="true">↗</span></Link>
           <details className="menu"><summary>{locale === "hi" ? "मेन्यू" : "Menu"}<span aria-hidden="true">☰</span></summary><div className="menu-panel"><Link href={`/${locale}/#solutions`}>{t.nav.solutions}</Link><Link href={`/${locale}/ev-chargers`}>{t.nav.chargers}</Link><Link href={`/${locale}/tools`}>{t.nav.tools}</Link><Link href={`/${locale}/investments`}>{t.nav.investments}</Link><Link href={`/${locale}/partners`}>{t.nav.partners}</Link></div></details>
         </div>
       </nav></header>
