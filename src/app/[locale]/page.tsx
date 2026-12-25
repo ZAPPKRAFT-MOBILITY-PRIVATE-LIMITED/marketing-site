@@ -1,0 +1,22 @@
+import Image from "next/image";
+import Link from "next/link";
+import { getContent } from "@/lib/content";
+import { isLocale, type Locale } from "@/lib/locales";
+import { notFound } from "next/navigation";
+import { RevealGrid } from "@/components/locale/reveal-grid";
+import { SolutionCard } from "@/components/locale/solution-card";
+import { ChargingFlow } from "@/components/locale/charging-flow";
+import { InstallationJourney } from "@/components/locale/installation-journey";
+
+const solutionSymbols = ["residential", "commercial", "fleet", "partners"] as const;
+
+export default async function LocalizedHome({ params }: { params: Promise<{ locale: string }> }) { const { locale: value } = await params; if (!isLocale(value)) notFound(); const locale = value as Locale; const t = getContent(locale); return <>
+  <section className="hero" aria-labelledby="localized-hero-title"><div className="hero-image"><Image src="/charging-campus.svg" alt={locale === "hi" ? "चार्जर और EV का इंफ्रास्ट्रक्चर चित्र" : "EV charger and infrastructure illustration"} fill preload sizes="(max-width: 640px) 100vw, 75vw"/></div><div className="wrap hero-inner"><div className="hero-copy"><span className="eyebrow">{t.hero.eyebrow}</span><p className="hero-tagline" lang="en">{t.brand}</p><h1 id="localized-hero-title">{t.hero.title}</h1><p>{t.hero.body}</p><div className="actions"><Link className="button" href={`/${locale}/tools/site-assessment`}>{t.hero.primary}<span aria-hidden="true">↗</span></Link><Link className="button secondary" href={`/${locale}/ev-chargers`}>{t.hero.secondary}<span aria-hidden="true">↗</span></Link></div></div></div></section>
+  <section className="signal-strip" aria-label={locale === "hi" ? "Chargerrr के सिद्धांत" : "Chargerrr principles"}><div className="wrap signal-grid">{t.principles.map((item, i) => <p key={item}><span>0{i + 1}</span>{item}</p>)}</div></section>
+  <div id="power-flow" className="wrap home-power-flow"><ChargingFlow locale={locale} /></div>
+  <section className="section wrap" id="solutions"><div className="section-head"><div><span className="eyebrow">{locale === "hi" ? "अपनी शुरुआत चुनें" : "Choose your starting point"}</span><h2>{t.solutionsTitle}</h2></div><p>{t.solutionsBody}</p></div><RevealGrid>{t.solutions.map(([title, audience, copy, slug], i) => <SolutionCard key={slug} href={slug === "partners" ? `/${locale}/partners` : `/${locale}/solutions/${slug}`} title={title} audience={audience} copy={copy} symbol={solutionSymbols[i]} />)}</RevealGrid></section>
+  <div className="wrap home-installation"><InstallationJourney locale={locale} /></div>
+  <section className="section wrap" id="tools"><div className="section-head"><div><span className="eyebrow">{locale === "hi" ? "इंटरैक्टिव टूल्स" : "Interactive tools"}</span><h2>{t.toolsTitle}</h2></div><p>{t.toolsBody}</p></div><RevealGrid>{t.tools.map(([title, copy, slug]) => <SolutionCard key={slug} href={`/${locale}/tools/${slug}`} title={title} copy={copy} />)}</RevealGrid></section>
+  <section className="decision-section"><div className="wrap decision-grid"><div><span className="eyebrow">{locale === "hi" ? "निवेश शिक्षा" : "Investment education"}</span><h2>{t.investmentTitle}</h2><p>{t.investmentBody}</p><p className="risk-note">{t.risk}</p></div><Link className="button" href={`/${locale}/investments`}>{t.investmentCta}<span aria-hidden="true">↗</span></Link></div></section>
+  <section className="section wrap faq" aria-labelledby="localized-faq"><div className="section-head"><div><span className="eyebrow">{locale === "hi" ? "साफ जानकारी" : "Clear information"}</span><h2 id="localized-faq">{locale === "hi" ? "अगला कदम हमेशा साफ होना चाहिए।" : "The next step should always be clear."}</h2></div><p>{locale === "hi" ? "सही जानकारी के साथ शुरुआत करें और जहाँ जानकारी उपलब्ध न हो, उसे साफ-साफ कहें।" : "Start with the information you have, and be clear about what is not available yet."}</p></div><div className="faq-list"><details><summary>{locale === "hi" ? "क्या यह इंजीनियरिंग असेसमेंट है?" : "Is this an engineering assessment?"}</summary><p>{locale === "hi" ? "नहीं। टूल सिर्फ शुरुआती जानकारी व्यवस्थित करता है। अंतिम योजना के लिए साइट और बिजली की जाँच ज़रूरी होगी।" : "No. The tools organise a first brief. A final plan needs a site and electrical assessment."}</p></details><details><summary>{locale === "hi" ? "क्या निवेश का रिटर्न पक्का है?" : "Are investment returns guaranteed?"}</summary><p>{t.risk}</p></details></div></section>
+  </>; }

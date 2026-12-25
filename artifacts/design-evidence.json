@@ -1,0 +1,24 @@
+{
+  "contract": "openspec/changes/refine-marketing-experience/design.md: homepage identifies EV infrastructure and site audiences, states pending channels honestly, and fits 390x844 and 1440x900.",
+  "targetViewports": ["390x844", "1440x900"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Keyboard Tab reaches Skip to content with visible 3px outline. Reduced-motion emulation sets smooth scrolling to auto and button transitions to 0.01ms. Sampled text contrast: body 14.21:1, muted on paper 4.67:1, hero 13.55:1, dark section 8.59:1. Homepage uses one H1 and semantic links."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Browser document scrollWidth equaled viewport width at 320, 390 and 1440 CSS px. Four solution cards stayed within the 390px viewport; 320px menu remained available. Hero image loaded at desktop."
+  },
+  "contentStates": {
+    "loading": { "status": "not-applicable", "reason": "Static, server-rendered page has no asynchronous user content." },
+    "empty": { "status": "not-applicable", "reason": "No list or user-supplied collection can be empty." },
+    "error": { "status": "not-applicable", "reason": "No form or client request exists on this landing page." },
+    "partial": { "status": "pass", "evidence": "Home and noindex placeholder pages state that contact and charger details await approval; links lead to status pages rather than an inactive form." },
+    "success": { "status": "not-applicable", "reason": "No submission or mutation exists on this landing page." },
+    "permission": { "status": "not-applicable", "reason": "Public content has no access-controlled action." }
+  },
+  "renderedEvidence": [
+    { "viewport": "390x844", "artifact": "chargerrr-home-390-final.png", "observation": "Full mobile page: hero, image, audience cards, planning guidance, FAQ, CTA and footer render with no horizontal overflow." },
+    { "viewport": "1440x900", "artifact": "chargerrr-home-1440.png", "observation": "Full desktop page: direct site-led hero, working illustration, four solution cards, guidance, FAQ and footer render with no horizontal overflow." }
+  ]
+}

@@ -3,18 +3,19 @@
 - [ ] 0.1 Confirm deployment target, chosen stack, approved brand assets/tokens, legal/privacy text, consent provider, catalogue source, CRM/backend lead schema, and release owner.
 - [ ] 0.2 Inspect the repository and reference UI/UX prompt; record evidence and unresolved claims.
 - [ ] 0.3 Approve the route map, lead contract, analytics event contract, design direction, and P0/P1/P2 boundary.
+- [x] 0.4 Record the supplied Chargerrr Brand Guidelines in `docs/brand-guidelines.md` and align the design/product/OpenSpec contracts to its approved palette, typography, tagline, values and logo rules.
 
 ## Phase 1 — shared foundation
 
-- [ ] 1.1 Establish the minimal application foundation and environment boundaries.
-- [ ] 1.2 Implement accessible typography, color, spacing, buttons, links, form controls, container, grid, and responsive primitives.
+- [x] 1.1 Establish the minimal application foundation and environment boundaries.
+- [x] 1.2 Implement accessible typography, brand-aligned color, spacing, buttons, links, container, grid, and responsive primitives; Exo webfont integration remains gated on approved font assets.
 - [ ] 1.3 Add route metadata, canonical URLs, robots, sitemap, OG defaults, breadcrumbs, and JSON-LD utilities.
 - [ ] 1.4 Add content interfaces and the no-unsupported-claims review rule.
 - [ ] 1.5 Add non-PII analytics event names and consent handling.
 
 ## Phase 2 — conversion core
 
-- [ ] 2.1 Build the shared header/footer and responsive navigation.
+- [x] 2.1 Build the shared header/footer and responsive navigation.
 - [ ] 2.2 Build the homepage sections in the approved order with crawlable copy and internal links.
 - [ ] 2.3 Build the proposal/consultation form with server validation, consent, spam/rate protection, idempotency, and failure-safe persistence.
 - [ ] 2.4 Add lead success, validation, backend failure, and retry states without false success.
@@ -22,7 +23,7 @@
 
 ## Phase 3 — P0 discovery routes
 
-- [ ] 3.1 Build residential, commercial, fleet, and enterprise solution pages from one accessible page template.
+- [x] 3.1 Build residential, commercial, fleet, and enterprise route shells from one accessible page template; approved route content remains pending.
 - [ ] 3.2 Build the approved `/ev-chargers` catalogue entry page in enquiry mode if commerce decisions are not approved.
 - [ ] 3.3 Build contact, partners, privacy, and required legal/navigation links.
 - [ ] 3.4 Add route-specific metadata, internal links, breadcrumbs, and applicable JSON-LD.

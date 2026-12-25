@@ -8,7 +8,7 @@ The ERP BRD defines Chargerrr as an EV infrastructure operating system, but the 
 
 Deliver a responsive, accessible, search-first public website foundation with:
 
-- A deliberate white, lime-green, and dark-green Chargerrr visual direction.
+- A deliberate Chargerrr visual direction aligned to the approved Brand Guidelines: black/blue authority, green/cyan supporting surfaces, and lime/yellow action signals.
 - A crawlable homepage explaining what Chargerrr does and who it serves.
 - Dedicated P0 solution routes and a basic charger catalogue entry point.
 - A secure proposal/consultation lead flow with consent and a stable backend/CRM contract.
@@ -67,6 +67,15 @@ Deliver a responsive, accessible, search-first public website foundation with:
 - Dependencies: approved brand assets/copy, deployment target, backend/CRM lead endpoint, privacy/legal text, analytics consent, approved product data, and release owner.
 - Risk: missing external contracts can block persistence or force rework; use a typed adapter boundary and do not invent a live integration.
 - Risk: SEO/GEO expansion can delay lead generation; ship P0 only and defer P1/P2 content until evidence exists.
+
+## Implementation gate review
+
+- Stack decision: Next.js App Router with strict TypeScript. Keep runtime and hosting provider-neutral; do not add provider-specific services until AWS or DigitalOcean is selected.
+- Still required before public launch: approved production origin/domain, backend/CRM payload and authentication contract, durable idempotency and shared rate-limit ownership, approved privacy/consent text and analytics choice, product source and claims, approved brand assets, release owner.
+- Until lead persistence and abuse controls are confirmed, the site must collect no enquiry data and must not show a submission success state. Current contact, partner, privacy, and catalogue pages are honest placeholders; they do not satisfy final content or lead-flow acceptance.
+- The reference image is visual direction only. Its charger specs, multi-OEM, pan-India, pricing, and delivery claims remain unverified and must not appear as facts.
+- Production build requires `NEXT_PUBLIC_SITE_URL` set to the approved canonical origin so metadata and sitemap cannot point at a guessed domain.
+- Brand alignment: `docs/brand-guidelines.md` records the supplied PDF’s approved tagline, mission, vision, values, palette and Exo typography. The final logo asset and Exo webfont files remain required inputs; the website must not invent either.
 
 ## Rollback
 

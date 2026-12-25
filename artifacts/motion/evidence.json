@@ -1,0 +1,20 @@
+{
+  "contract": "../../docs/motion/MOTION.md",
+  "targetViewports": ["375x900", "768x900", "1024x900", "1440x900"],
+  "renderedEvidence": [
+    { "viewport": "375x900", "artifact": "after-hi.png", "observation": "Hindi copy and both actions sit on solid blue, above the campus artwork. The compact navigation fits." },
+    { "viewport": "768x900", "artifact": "home-768.png", "observation": "The campus sits behind the blue contrast layer and the Hindi headline and both actions remain in the viewport. The compact menu fits beside the language control." },
+    { "viewport": "1024x900", "artifact": "home-1024.png", "observation": "Full Hindi navigation fits above the split hero and the charger and cable sit to the right of the actions." },
+    { "viewport": "1440x900", "artifact": "after-en.png", "observation": "Desktop navigation, copy and both actions fit in the opening view with a stable campus scene." }
+  ],
+  "accessibility": { "status": "pass", "evidence": "Verified keyboard skip, focus and FAQ disclosure, mobile touch navigation, reduced-motion fallback and static installation links. Lighthouse home accessibility scored 100 in both audited configurations." },
+  "responsive": { "status": "pass", "evidence": "Playwright checked all 30 localized routes at the four widths using layout viewport dimensions. The installation map is sticky on desktop and in flow on mobile." },
+  "contentStates": {
+    "loading": { "status": "not-applicable", "reason": "The new diagrams and assessment calculate synchronously. Contact request handling is inherited." },
+    "empty": { "status": "pass", "evidence": "The first assessment step presents an unanswered option and shows an actionable validation message when advanced." },
+    "error": { "status": "pass", "evidence": "Invalid calculator input is marked, and a mocked contact service failure announces the message while retaining input." },
+    "partial": { "status": "pass", "evidence": "The assessment accepts explicit unknown answers and carries them into the summary for follow-up." },
+    "success": { "status": "pass", "evidence": "The calculator displays revised totals and the assessment displays a summary after all steps are answered." },
+    "permission": { "status": "not-applicable", "reason": "All of the motion surfaces are public and have no permission state." }
+  }
+}

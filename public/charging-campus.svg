@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1050" fill="none">
+ <style>
+  @keyframes cable-pulse {
+   0% { stroke-dashoffset: 10; opacity: 0; }
+   15%, 75% { opacity: .95; }
+   100% { stroke-dashoffset: -100; opacity: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+   .cable-pulse { animation: cable-pulse 760ms 220ms both; }
+  }
+ </style>
+ <defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#eaf5f7"/><stop offset=".62" stop-color="#99d4df"/><stop offset="1" stop-color="#96c880"/></linearGradient>
+ <linearGradient id="glass" x1="1000" y1="120" x2="1450" y2="730" gradientUnits="userSpaceOnUse"><stop stop-color="#eaf5f7"/><stop offset=".48" stop-color="#99d4df"/><stop offset="1" stop-color="#004899"/></linearGradient>
+  <linearGradient id="ground" x1="750" y1="610" x2="850" y2="1050" gradientUnits="userSpaceOnUse"><stop stop-color="#d4ded0"/><stop offset="1" stop-color="#668879"/></linearGradient>
+  <linearGradient id="charger" x1="755" y1="270" x2="940" y2="820" gradientUnits="userSpaceOnUse"><stop stop-color="#f9fcf6"/><stop offset="1" stop-color="#b9cbc0"/></linearGradient>
+  <linearGradient id="car" x1="1040" y1="600" x2="1430" y2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#e1e9e2"/><stop offset="1" stop-color="#81978f"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#f2e500" stop-opacity=".72"/><stop offset="1" stop-color="#f2e500" stop-opacity="0"/></radialGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="20"/></filter>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1500v1050H0z"/><circle cx="1170" cy="186" r="105" fill="#f5f4ce" fill-opacity=".65"/>
+ <g opacity=".6" filter="url(#blur)" fill="#5b895f"><circle cx="70" cy="290" r="150"/><circle cx="1410" cy="280" r="160"/></g>
+ <path fill="url(#glass)" d="M928 126h572v602H928z"/><path fill="#e5eee4" fill-opacity=".8" d="M928 126h572v22H928z"/>
+ <g stroke="#d5e2d9" stroke-opacity=".68" stroke-width="10"><path d="M1072 145v574M1245 145v574M1416 145v574M940 342h550M940 531h550"/></g>
+ <g fill="#f2d89e" fill-opacity=".6"><path d="M984 190h55v113h-55zM1100 190h104v113h-104zM1280 190h101v113h-101zM976 390h75v100h-75zM1100 390h104v100h-104zM1280 390h101v100h-101z"/></g>
+ <path fill="url(#ground)" d="M0 605h1500v445H0z"/><ellipse cx="1000" cy="700" rx="520" ry="360" fill="url(#glow)"/>
+ <path d="m488 1050 379-445M796 1050l185-445M1176 1050l-91-445" stroke="#f2f5e9" stroke-opacity=".72" stroke-width="12"/><path d="M633 738h788" stroke="#e9f1e8" stroke-opacity=".7" stroke-width="5"/>
+ <g fill="#477653"><path d="M123 597h18v148h-18zM99 631h66v7H99zM1260 620h13v120h-13zM1244 648h48v6h-48z"/><circle cx="132" cy="584" r="43"/><circle cx="108" cy="604" r="24"/><circle cx="155" cy="611" r="28"/><circle cx="1267" cy="608" r="35"/><circle cx="1245" cy="629" r="21"/><circle cx="1289" cy="630" r="20"/></g>
+ <ellipse cx="842" cy="838" fill="#17372e" fill-opacity=".24" rx="199" ry="32"/>
+ <path fill="url(#charger)" d="M725 305c0-31 25-56 56-56h121c31 0 56 25 56 56v478H725V305z"/><path fill="#d5e1d8" d="M725 365h17v418h-17zM941 309h17v474h-17z"/>
+ <path fill="#14342f" d="M768 361c0-15 12-27 27-27h131c15 0 27 12 27 27v207H768V361z"/><rect x="794" y="384" width="133" height="106" rx="12" fill="#071e1c"/>
+ <path d="m864 398-29 46h24l-13 30 43-53h-27l15-23h-13z" fill="#cfd600"/><rect x="795" y="518" width="51" height="31" rx="6" fill="#004899"/><circle cx="880" cy="534" r="11" fill="#96c880"/>
+ <rect x="778" y="604" width="144" height="135" rx="10" fill="#eff5ef"/><path d="M800 630h100M800 650h76M800 670h92M800 690h62" stroke="#a8bdb0" stroke-width="7" stroke-linecap="round"/><path d="M770 768h151" stroke="#568d52" stroke-width="7" stroke-linecap="round"/>
+ <path d="M936 530c69 8 81 30 81 77v101c0 39 34 62 68 62h37" stroke="#122f2a" stroke-width="13" stroke-linecap="round"/><path d="M1108 770h48v-53h-48z" fill="#172e2a"/>
+ <path class="cable-pulse" d="M936 530c69 8 81 30 81 77v101c0 39 34 62 68 62h37" pathLength="100" stroke="#f2e500" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 110" opacity="0"/>
+ <path fill="url(#car)" d="M1059 691c22-61 61-94 121-105l100-17c45-8 92 3 127 31l55 45 38 14v112h-441v-80z"/><path d="m1178 611 101-17c38-6 77 2 106 26l42 35h-311c16-23 36-37 62-44z" fill="#284c47"/><path d="m1211 615 68-11c31-5 63 2 86 21l20 16h-208c10-13 20-21 34-26z" fill="#b7cbc2"/>
+ <path d="m1064 704-31 27v35h40l21-67h-30zM1454 694l45 18v48h-39l-6-66z" fill="#d7f0a2"/><path d="M1046 764h452v28h-452z" fill="#334d47"/>
+ <circle cx="1142" cy="792" r="43" fill="#17312d"/><circle cx="1142" cy="792" r="22" fill="#aebcb2"/><circle cx="1397" cy="792" r="43" fill="#17312d"/><circle cx="1397" cy="792" r="22" fill="#aebcb2"/>
+ <path d="M0 937c282-64 462-27 641 113H0V937z" fill="#2e614b" fill-opacity=".38"/>
+</svg>

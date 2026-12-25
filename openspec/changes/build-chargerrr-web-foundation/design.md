@@ -4,10 +4,18 @@
 
 - Purpose: turn an EV infrastructure requirement into a qualified Chargerrr conversation.
 - Audience: property owners, RWAs, fleet/logistics operators, enterprises, and partners who need a credible next step rather than a generic brochure.
-- Tone: calm, technical, trustworthy, and operational; use the white/lime/dark-green identity without decorative UI noise.
+- Tone: reliable, accessible, intelligent and optimistic; use the approved black/blue/green/cyan/lime/yellow identity without decorative UI noise.
 - Memorable detail: make the deployment path visible as a practical sequence from requirement to commissioned infrastructure.
 - Primary action: `Get a charging proposal` / `Book a consultation`.
 - Secondary action: `Explore EV chargers`.
+
+## Brand guideline alignment
+
+- Source: `docs/brand-guidelines.md`, derived from the supplied `Brand_Guideline_21 (1).pdf`.
+- Tagline: `Charge Anywhere. Drive Everywhere.`
+- Typography: Exo Black headlines, Exo Bold subheads, Exo Regular body copy. The current local Geist font is a temporary fallback until approved Exo webfont files are supplied.
+- Colours: `#96C880`, `#CFD600`, `#F2E500`, `#99D4DF`, `#004899`, `#1D1D1B`.
+- Logo: use the approved asset and clear space when supplied. Until then, use a plain text wordmark; do not treat the existing lightning glyph as an official logo.
 
 ## Architecture
 

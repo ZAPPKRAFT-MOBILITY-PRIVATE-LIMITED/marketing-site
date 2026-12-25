@@ -24,10 +24,12 @@ pnpm-debug.log*
 
 # Coverage and test output
 /coverage/
+/tsconfig.tsbuildinfo
 /playwright-report/
 /test-results/
 
 # Local tooling and editor state
+/.impeccable/config.local.json
 .DS_Store
 .idea/
 .vscode/*

@@ -6,8 +6,8 @@ Generate qualified commercial leads and establish trust in Chargerrr as an EV ch
 
 ## Release 1 scope
 
-- Responsive homepage with the hero message “Plan, Install and Operate EV Charging Stations for Your Business”.
-- Primary paths to `Get a Charging Proposal` and `Explore EV Chargers`.
+- Responsive homepage using the approved tagline “Charge Anywhere. Drive Everywhere.” and a factual EV infrastructure explanation.
+- Primary paths to explore a solution context and, once the approved contract exists, request a charging proposal or explore verified EV chargers.
 - Solution content for residential societies, commercial/public charging, fleets, and enterprises.
 - Five-step process: requirements, assessment, proposal, installation, go live.
 - About, contact, partner enquiry, legal/privacy pages, and a charger catalogue route.
@@ -31,6 +31,11 @@ Generate qualified commercial leads and establish trust in Chargerrr as an EV ch
 - p75 LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 when field data is available.
 - Lighthouse SEO ≥ 95, accessibility ≥ 95, and performance ≥ 90 as release goals, measured rather than assumed.
 - No PII in analytics; secrets remain server-side.
+
+## Brand requirements
+
+- Use the approved Chargerrr palette, Exo typography when webfont assets are supplied, tagline, mission and values documented in `docs/brand-guidelines.md`.
+- Keep the current plain-text wordmark temporary until the approved logo asset is added; never publish the invented lightning mark as the official logo.
 
 ## Explicitly out of scope
 

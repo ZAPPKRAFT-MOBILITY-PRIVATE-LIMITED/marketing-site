@@ -1,5 +1,19 @@
 ## ADDED Requirements
 
+### Requirement: Follow the approved Chargerrr brand system
+
+The public website SHALL use the approved Chargerrr brand guidance recorded in `docs/brand-guidelines.md` and SHALL NOT invent logo, typography, colour, partner, product, or company claims.
+
+#### Scenario: A public page renders brand identity
+
+- **WHEN** a visitor views an indexable public route
+- **THEN** the page uses the approved Chargerrr palette and tagline where relevant, preserves logo clear-space rules, uses Exo when approved webfont assets are available, and falls back without misrepresenting an unapproved logo asset
+
+#### Scenario: A brand asset is unavailable
+
+- **WHEN** the approved vector logo or Exo webfont is not present in the repository
+- **THEN** the site uses a clearly temporary text wordmark/local font fallback and does not publish the invented lightning glyph as the official logo
+
 ### Requirement: Establish a staged public web foundation
 
 The website SHALL provide a server-rendered or statically generated, mobile-first, accessible public foundation for Chargerrr's ERP product without implementing ERP operations in the marketing-site repository.
