@@ -142,20 +142,21 @@ test("site assessment validates, retains choices, reveals the summary and tracks
   } finally { await page.close(); }
 });
 
-test("reduced motion, no-script fallback and equal investment allocations", async () => {
+test("reduced motion, no-script fallback and investment education", async () => {
   const { page } = await open("/hi", 375, { reducedMotion: "reduce" });
   try {
     assert.equal(await page.locator(".hero h1").evaluate(el => getComputedStyle(el).animationName), "none");
     await page.locator("#solutions .motion-card").first().scrollIntoViewIfNeeded();
     assert.equal(await page.locator("#solutions [data-revealed]").count(), 0);
     await page.goto(base + "/hi/investments");
-    const widths = await page.locator(".allocation-strip li").evaluateAll(items => items.map(item => item.getBoundingClientRect().width));
-    assert.equal(widths.length, 5);
-    assert.ok(Math.max(...widths) - Math.min(...widths) < 1, "equal shares can differ only by subpixel rounding");
-    await page.locator(".education-details summary").tap();
-    assert.ok(await page.locator(".education-details p").isVisible());
+    assert.equal(await page.locator(".investment-counts, .investment-source").count(), 0);
+    assert.match(await page.locator(".investment-context").innerText(), /बाज़ार के आँकड़े तब तक नहीं दिखाए गए/);
+    assert.doesNotMatch(await page.locator("body").innerText(), /52,718|16,561/);
+    assert.ok(await page.locator(".investment-principles li").count() > 0);
+    assert.equal(await page.locator(".allocation-strip li").count(), 0);
     await page.goto(base + "/hi/investments/calculator");
     assert.equal(await page.locator(".comparison-bars dt").count(), 4);
+    assert.deepEqual(await page.locator(".comparison-bars strong").allTextContents(), ["₹1,39,968", "₹1,14,984", "₹2,498", "₹22,486"]);
     await page.locator(".education-details summary").tap();
     assert.equal(await page.locator(".education-details dt").count(), 6);
   } finally { await page.close(); }

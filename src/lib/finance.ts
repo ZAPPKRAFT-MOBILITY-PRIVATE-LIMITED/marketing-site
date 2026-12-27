@@ -10,13 +10,12 @@ export function estimateChargingTime(input: ChargingInputs): ChargingResult {
   return { energyKwh, effectiveKw, minutes: energyKwh / effectiveKw * 60 };
 }
 
-export type PortfolioInputs = { capital: number; locations: number; utilization: number; tariff: number; electricityCost: number; operatingCosts: number; reservePercent: number };
+export type PortfolioInputs = { chargerKw: number; utilization: number; tariff: number; electricityCost: number; operatingCosts: number; reservePercent: number };
 export function portfolioExample(input: PortfolioInputs) {
-  const locations = Math.max(1, Math.round(input.locations));
-  const energy = locations * 60 * 30 * Math.max(0, Math.min(1, input.utilization));
+  const energy = Math.max(0, input.chargerKw) * 24 * 30 * Math.max(0, Math.min(1, input.utilization));
   const revenue = energy * Math.max(0, input.tariff);
   const electricity = energy * Math.max(0, input.electricityCost);
   const runningCosts = electricity + Math.max(0, input.operatingCosts);
   const reserve = Math.max(0, revenue - runningCosts) * Math.max(0, Math.min(1, input.reservePercent));
-  return { energy, revenue, runningCosts, distributable: Math.max(0, revenue - runningCosts - reserve), reserve };
+  return { energy, revenue, runningCosts, cashBeforeExcludedCosts: revenue - runningCosts - reserve, reserve };
 }
