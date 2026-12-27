@@ -2,30 +2,32 @@
 
 ## Why
 
-Connect the localized site brief to a safe enquiry destination without claiming persistence before an approved CRM and privacy contract exists.
+The homepage already introduces Chargerrr and its audiences, but the audience routes are generic and the site assessment ends without a next action. Connect the existing pieces so a visitor can understand the offer, find guidance for their situation, prepare a short brief, and review it on the contact page.
 
 ## Scope
 
-- Preserve exactly five site-brief availability answers across the localized contact handoff, with no personal data in the URL.
-- Keep personal-data submission disabled until the CRM contract and business/legal approvals are supplied.
-- Record implementation and verification evidence, including blockers.
+- Localized homepage hero and audience-choice section.
+- Localized residential, commercial, fleet and enterprise solution pages.
+- Site-assessment summary and localized contact-page handoff.
+- A final, reviewable checklist for this journey.
 
 ## Acceptance criteria
 
-- A valid five-answer site brief reaches the contact page in English or Hindi and is shown for review.
-- Invalid, incomplete or extra query values are ignored.
-- The contact page and API do not accept, forward or store personal information while approvals are missing.
-- Production completion remains blocked until persistence, abuse protection, duplicate/retry behavior, privacy terms and follow-up responsibility are verified.
+- The homepage says what the primary action does and what it does not do; every audience link reaches the intended route.
+- Each solution route gives audience-specific planning questions and one useful next step, in English and Hindi.
+- Completing the site brief offers a direct path to contact; its five answers appear in a localized, read-only summary.
+- Handoff query values are limited to the expected answer codes and count. No personal data is placed in the URL.
+- Personal-data fields remain unavailable while legal/privacy and CRM approvals are pending; `/api/contact` returns 503 without reading or forwarding a body.
+- Key routes render without horizontal overflow at 375px, 768px, 1024px and 1440px; keyboard focus and labels remain usable.
 
 ## Dependencies
 
-- Approved AgenticCRM form slug and field contract, active public form configuration and CRM owner.
-- CRM-supported abuse protection and duplicate/retry semantics.
-- Approved privacy notice, consent language, retention period, processor details and follow-up owner.
-- Safe staging/test route and test data for end-to-end verification.
+- Existing localized routes and content model.
+- Approved lead-system endpoint remains an external business dependency; this change does not invent or configure one.
+- Privacy, consent, retention, processor and follow-up approvals remain external business dependencies.
 
 ## Risks and rollback
 
-- The handoff query is limited to five fixed answer codes; no personal details are carried.
-- Enquiry capture remains disabled; enabling it before the listed approvals would create unapproved collection and duplicate risk.
-- Rollback is limited to the localized brief/contact code and this OpenSpec change; no CRM records are created or modified.
+- Query-string answers could be stale or malformed; accept only the fixed five `known`/`unsure` codes and otherwise omit the prefill.
+- English and Hindi content could drift; keep paired content together and check both locales.
+- Rollback is limited to the listed pages/components/content and this OpenSpec change; no database or lead-system data is changed.

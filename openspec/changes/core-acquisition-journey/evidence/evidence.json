@@ -1,38 +1,40 @@
 {
-  "status": "blocked",
-  "implementation": {
-    "status": "partial",
-    "evidence": "src/components/locale/site-assessment.tsx carries repeated assessment values; src/app/[locale]/contact/page.tsx accepts exactly five known/unsure values; src/components/locale/info-page.tsx renders the no-PII brief summary; src/app/api/contact/route.ts returns 503 without reading request data."
-  },
-  "crmContractInspection": {
-    "repository": "/Users/ashishverma/AgenticCRM (read-only)",
-    "files": [
-      "apps/api/src/modules/forms/public-form.controller.ts",
-      "apps/api/src/modules/forms/forms.service.ts",
-      "apps/api/src/modules/forms/forms.types.ts",
-      "packages/database/prisma/schema.prisma"
-    ],
-    "observed": "Public form POST validates fields through FormsService and creates a durable FormSubmission before returning a submissionId/status.",
-    "gaps": [
-      "No approved Chargerrr slug or active public form configuration supplied",
-      "No idempotency contract for form submission retries",
-      "Rate limit is best-effort per IP",
-      "requireCaptcha is exposed but not enforced by the public controller",
-      "No approved form owner, privacy terms, retention, follow-up responsibility or staging route supplied"
-    ],
-    "submissionSent": false
-  },
-  "browserAndBuildChecks": {
+  "contract": "../design.md and ../proposal.md",
+  "targetViewports": ["375px", "768px", "1024px", "1440px"],
+  "accessibility": {
     "status": "pass",
-    "commands": [
-      "npm run typecheck",
-      "NEXT_PUBLIC_SITE_URL=http://localhost:3101 npm run build",
-      "MOTION_BASE_URL=http://127.0.0.1:3101 node --test tests/motion.test.cjs"
-    ],
-    "results": "Typecheck passed; production build passed; Playwright reported 11 pass, 0 fail, 1 optional capture test skipped. Both locale route/layout checks covered 375px, 768px, 1024px and 1440px. The journey test checked five-answer handoff in English and Hindi, incomplete and invalid answers, no personal-data fields, and a 503 from the disabled API."
+    "evidence": "Mobile Lighthouse on the Hindi homepage scored 100 accessibility (54 passed, 0 failed); browser snapshots showed labelled controls; the assessment invalid-answer focus and keyboard Tab path were checked."
   },
-  "productionPersistence": {
-    "status": "not-verified",
-    "reason": "No real or staging test submission was sent."
-  }
+  "responsive": {
+    "status": "pass",
+    "evidence": "Homepage document width matched the viewport at 375px, 768px, 1024px and 1440px. All eight localized audience routes matched the 375px viewport and exposed their site-brief CTA."
+  },
+  "contentStates": {
+    "empty": {
+      "status": "not-applicable",
+      "reason": "These pages do not render a remote-data collection or search result list; an unanswered assessment is an interactive prompt and was checked as an error state."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "The contact API returned 503 and the contact page rendered no personal-data fields. The endpoint stub does not read or forward request bodies."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "A mix of known and unsure assessment answers remained visible in the localized read-only contact-page summary."
+    },
+    "success": {
+      "status": "not-applicable",
+      "reason": "A real lead destination and privacy approval are still pending. No successful save was simulated or claimed."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "The homepage, solution guides and site brief do not have a protected or permission-gated state."
+    }
+  },
+  "renderedEvidence": [
+    { "viewport": "375px", "artifact": "browser-observations.json", "observation": "Homepage and all eight English/Hindi audience routes rendered at 375px with no horizontal overflow; the homepage and audience journeys were visually inspected in Chrome." },
+    { "viewport": "768px", "artifact": "browser-observations.json", "observation": "Homepage document scroll width matched the 768px viewport." },
+    { "viewport": "1024px", "artifact": "browser-observations.json", "observation": "Homepage document scroll width matched the 1024px viewport." },
+    { "viewport": "1440px", "artifact": "browser-observations.json", "observation": "Homepage document scroll width matched the 1440px viewport and the hero content remained readable." }
+  ]
 }

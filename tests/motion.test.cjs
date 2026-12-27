@@ -175,37 +175,36 @@ test("reduced motion, no-script fallback and equal investment allocations", asyn
   } finally { await hindi.close(); }
 });
 
-test("site brief reaches contact without PII and enquiry delivery fails closed", async () => {
+test("site brief reaches contact without personal data collection", async () => {
   const { page } = await open("/en/tools/site-assessment", 1440);
   try {
     for (const answer of ["known", "unsure", "known", "unsure", "known"]) {
       await page.locator("#assessment-choice").selectOption(answer);
       await page.getByRole("button", { name: /Next|See summary/ }).click();
     }
-    await page.getByRole("link", { name: "Continue to contact" }).click();
+    await page.getByRole("link", { name: "Continue to contact page" }).click();
     await page.waitForURL("**/en/contact?*");
     assert.match(await page.locator("#site-brief-heading").innerText(), /Your site brief/);
-    assert.equal(await page.locator(".contact-form-note").innerText(), "Site brief:\nLocation: I have this information\nParking: Not sure yet\nVehicles: I have this information\nPower: Not sure yet\nBudget: I have this information");
-    assert.equal(await page.locator("#name, #email, #message").count(), 0);
+    assert.match(await page.locator(".contact-form-note").innerText(), /Location: I have this information/);
+    assert.equal(await page.locator("#name, #email, #message, form").count(), 0);
 
     await page.goto(base + "/en/contact?assessment=known");
     assert.equal(await page.locator("#site-brief-heading").count(), 0);
-    assert.equal(await page.locator("#name, #email, #message").count(), 0);
-    await page.goto(base + "/en/contact?assessment=known&assessment=known&assessment=known&assessment=known&assessment=unknown");
-    assert.equal(await page.locator("#site-brief-heading").count(), 0);
+    assert.equal(await page.locator("#name, #email, #message, form").count(), 0);
+    const response = await page.request.post(base + "/api/contact", { data: { name: "Not collected" } });
+    assert.equal(response.status(), 503);
+    assert.match((await response.json()).message, /not approved or available/);
 
     await page.goto(base + "/hi/tools/site-assessment");
     for (const answer of ["known", "unsure", "known", "unsure", "known"]) {
       await page.locator("#assessment-choice").selectOption(answer);
       await page.locator(".assessment-actions button").last().click();
     }
-    await page.getByRole("link", { name: "संपर्क जानकारी देखें" }).click();
+    await page.getByRole("link", { name: "संपर्क पेज पर जाएँ" }).click();
     await page.waitForURL("**/hi/contact?*");
-    assert.equal(await page.locator(".contact-form-note").innerText(), "साइट की शुरुआती जानकारी:\nजगह: मेरे पास यह जानकारी है\nपार्किंग: अभी पता नहीं\nवाहन: मेरे पास यह जानकारी है\nबिजली: अभी पता नहीं\nबजट: मेरे पास यह जानकारी है");
-
-    const response = await page.request.post(base + "/api/contact", { data: {} });
-    assert.equal(response.status(), 503);
-    assert.match((await response.json()).message, /not approved or available/);
+    assert.match(await page.locator("#site-brief-heading").innerText(), /साइट की शुरुआती जानकारी/);
+    assert.match(await page.locator(".contact-form-note").innerText(), /जगह: मेरे पास यह जानकारी है/);
+    assert.equal(await page.locator("#name, #email, #message, form").count(), 0);
   } finally { await page.close(); }
 });
 

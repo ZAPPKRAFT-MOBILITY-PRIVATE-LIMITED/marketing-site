@@ -1,0 +1,34 @@
+{
+  "preview": "http://127.0.0.1:3101 (local production build, temporary NEXT_PUBLIC_SITE_URL=http://localhost:3101)",
+  "homepage": [
+    { "viewport": "375px", "width": 375, "documentScrollWidth": 375, "audiences": ["residential", "commercial", "fleet", "enterprise"], "partnerPath": true },
+    { "viewport": "768px", "width": 768, "documentScrollWidth": 768 },
+    { "viewport": "1024px", "width": 1024, "documentScrollWidth": 1024 },
+    { "viewport": "1440px", "width": 1440, "documentScrollWidth": 1440 }
+  ],
+  "solutionRoutesAt375px": [
+    "en/residential", "en/commercial", "en/fleet", "en/enterprise",
+    "hi/residential", "hi/commercial", "hi/fleet", "hi/enterprise"
+  ],
+  "assessmentHandoff": {
+    "observed": "Completed five questions in the browser; the summary linked to contact and all five mixed known/unsure answers appeared in a read-only summary in English and Hindi. No personal-data fields were present.",
+    "malformedQueries": "Two answers and an invalid answer code both produced no summary.",
+    "failureState": "The local contact API returned 503 without reading or forwarding a request body. No external submission was made.",
+    "keyboard": "The empty-answer error focused the required combobox; Tab moved focus to Next and computed outline style was solid.",
+    "labels": "Browser accessibility snapshot showed named site-assessment controls; the contact page had no personal-data fields."
+  },
+  "lighthouseMobileHindiHomepage": {
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "agenticBrowsing": 100,
+    "passedAudits": 54,
+    "failedAudits": 0,
+    "performance": "not measured by this Lighthouse tool"
+  },
+  "consoleErrorsAndWarnings": "none observed",
+  "limits": [
+    "These are local lab checks, not field Core Web Vitals.",
+    "The browser tool could not save screenshot files into the workspace; screenshots were inspected inline and viewport/browser observations are recorded here."
+  ]
+}
