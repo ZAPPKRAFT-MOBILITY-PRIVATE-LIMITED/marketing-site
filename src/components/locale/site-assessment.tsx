@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/locales";
 import { toolContent } from "@/lib/tool-content";
@@ -14,6 +15,8 @@ export function SiteAssessment({ locale }: { locale: Locale }) {
   const pendingFocus = useRef<"heading" | "select" | null>(null);
   const summary = step === t.steps.length;
   const choices = { unsure: t.unsure, known: t.known };
+  const contactQuery = new URLSearchParams();
+  answers.forEach(answer => contactQuery.append("assessment", answer));
 
   useEffect(() => {
     const destination = pendingFocus.current === "select" ? select.current : heading.current;
@@ -81,7 +84,7 @@ export function SiteAssessment({ locale }: { locale: Locale }) {
       </div>
       <div className="assessment-actions">
         <button type="button" className="button secondary" disabled={step === 0} onClick={() => goTo(step - 1)}>{t.back}</button>
-        {!summary && <button type="button" className="button" onClick={advance}>{step === t.steps.length - 1 ? t.review : t.next}</button>}
+        {summary ? <Link className="button" href={`/${locale}/contact?${contactQuery.toString()}`}>{t.contactCta}<span aria-hidden="true">↗</span></Link> : <button type="button" className="button" onClick={advance}>{step === t.steps.length - 1 ? t.review : t.next}</button>}
       </div>
       <p className="tool-note">{t.note}</p>
     </div>

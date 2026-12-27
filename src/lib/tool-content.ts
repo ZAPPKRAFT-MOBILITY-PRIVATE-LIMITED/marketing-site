@@ -12,7 +12,7 @@ export const toolContent = {
     },
     assessment: {
       steps: ["Location", "Parking", "Vehicles", "Power", "Budget"],
-      questions: ["Where is the charging site?", "How many parking spaces are available?", "Which vehicles will charge?", "What do you know about the electrical supply?", "What is your starting budget?"],
+      questions: ["Do you know the site location?", "Do you know how many parking spaces are available?", "Do you know which vehicles will charge?", "Do you know what electrical supply is available?", "Do you have a starting budget in mind?"],
       progress: "Site assessment progress",
       choose: "Choose an option",
       unsure: "Not sure yet",
@@ -25,6 +25,7 @@ export const toolContent = {
       review: "See summary",
       summary: "Your site brief",
       summaryNote: "Bring the information you have to your first site discussion and check the items marked “Not sure yet”.",
+      contactCta: "Continue to contact",
       note: "This organises a first brief. A site and electrical review is needed for an engineering assessment.",
     },
   },
@@ -41,7 +42,7 @@ export const toolContent = {
     },
     assessment: {
       steps: ["जगह", "पार्किंग", "वाहन", "बिजली", "बजट"],
-      questions: ["चार्जिंग साइट कहाँ है?", "कितनी पार्किंग उपलब्ध है?", "कौन से वाहन चार्ज होंगे?", "क्या बिजली की जानकारी उपलब्ध है?", "आपका शुरुआती बजट क्या है?"],
+      questions: ["क्या आपको साइट की जगह पता है?", "क्या आपको पार्किंग की उपलब्ध जगहों की संख्या पता है?", "क्या आपको पता है कि कौन से वाहन चार्ज होंगे?", "क्या बिजली की उपलब्धता की जानकारी है?", "क्या आपके मन में शुरुआती बजट है?"],
       progress: "साइट असेसमेंट की प्रगति",
       choose: "एक विकल्प चुनें",
       unsure: "अभी पता नहीं",
@@ -54,6 +55,7 @@ export const toolContent = {
       review: "सारांश देखें",
       summary: "आपकी साइट का सारांश",
       summaryNote: "पहली साइट बातचीत के लिए जो जानकारी है वह साथ रखें और “अभी पता नहीं” वाली जानकारी जाँचें।",
+      contactCta: "संपर्क जानकारी देखें",
       note: "यह शुरुआती जानकारी व्यवस्थित करता है। इंजीनियरिंग असेसमेंट के लिए साइट और बिजली की जाँच ज़रूरी है।",
     },
   },

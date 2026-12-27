@@ -175,23 +175,37 @@ test("reduced motion, no-script fallback and equal investment allocations", asyn
   } finally { await hindi.close(); }
 });
 
-test("contact form keeps input after a failed send", async () => {
-  const { page } = await open("/en/contact", 1440);
+test("site brief reaches contact without PII and enquiry delivery fails closed", async () => {
+  const { page } = await open("/en/tools/site-assessment", 1440);
   try {
-    await page.route("**/api/contact", route => {
-      const lead = route.request().postDataJSON();
-      assert.equal(lead.locale, "en");
-      assert.equal(lead.consent, true);
-      return route.fulfill({ status: 503, json: { ok: false, message: "Contact is temporarily unavailable." } });
-    });
-    await page.locator("#name").fill("Playwright Test");
-    await page.locator("#email").fill("test@example.invalid");
-    await page.locator("#siteType").selectOption("fleet");
-    await page.locator("#message").fill("Testing the local failure response.");
-    await page.locator("#consent").check();
-    await page.getByRole("button", { name: "Send enquiry" }).click();
-    await page.getByRole("alert").filter({ hasText: "Contact is temporarily unavailable." }).waitFor();
-    assert.equal(await page.locator("#name").inputValue(), "Playwright Test");
+    for (const answer of ["known", "unsure", "known", "unsure", "known"]) {
+      await page.locator("#assessment-choice").selectOption(answer);
+      await page.getByRole("button", { name: /Next|See summary/ }).click();
+    }
+    await page.getByRole("link", { name: "Continue to contact" }).click();
+    await page.waitForURL("**/en/contact?*");
+    assert.match(await page.locator("#site-brief-heading").innerText(), /Your site brief/);
+    assert.equal(await page.locator(".contact-form-note").innerText(), "Site brief:\nLocation: I have this information\nParking: Not sure yet\nVehicles: I have this information\nPower: Not sure yet\nBudget: I have this information");
+    assert.equal(await page.locator("#name, #email, #message").count(), 0);
+
+    await page.goto(base + "/en/contact?assessment=known");
+    assert.equal(await page.locator("#site-brief-heading").count(), 0);
+    assert.equal(await page.locator("#name, #email, #message").count(), 0);
+    await page.goto(base + "/en/contact?assessment=known&assessment=known&assessment=known&assessment=known&assessment=unknown");
+    assert.equal(await page.locator("#site-brief-heading").count(), 0);
+
+    await page.goto(base + "/hi/tools/site-assessment");
+    for (const answer of ["known", "unsure", "known", "unsure", "known"]) {
+      await page.locator("#assessment-choice").selectOption(answer);
+      await page.locator(".assessment-actions button").last().click();
+    }
+    await page.getByRole("link", { name: "संपर्क जानकारी देखें" }).click();
+    await page.waitForURL("**/hi/contact?*");
+    assert.equal(await page.locator(".contact-form-note").innerText(), "साइट की शुरुआती जानकारी:\nजगह: मेरे पास यह जानकारी है\nपार्किंग: अभी पता नहीं\nवाहन: मेरे पास यह जानकारी है\nबिजली: अभी पता नहीं\nबजट: मेरे पास यह जानकारी है");
+
+    const response = await page.request.post(base + "/api/contact", { data: {} });
+    assert.equal(response.status(), 503);
+    assert.match((await response.json()).message, /not approved or available/);
   } finally { await page.close(); }
 });
 
