@@ -34,8 +34,8 @@ Generate qualified commercial leads and establish trust in Chargerrr as an EV ch
 
 ## Brand requirements
 
-- Use the approved Chargerrr palette, Exo typography when webfont assets are supplied, tagline, mission and values documented in `docs/brand-guidelines.md`.
-- Keep the current plain-text wordmark temporary until the approved logo asset is added; never publish the invented lightning mark as the official logo.
+- Use the approved Chargerrr palette, Exo typography, tagline, mission and values documented in `docs/brand-guidelines.md`.
+- Use the live site's logo mark and horizontal wordmark lockup; preserve its proportions and clear space, and do not publish the former invented favicon glyph.
 
 ## Explicitly out of scope
 

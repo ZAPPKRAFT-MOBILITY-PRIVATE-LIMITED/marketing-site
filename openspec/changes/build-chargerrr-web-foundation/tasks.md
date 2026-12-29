@@ -8,7 +8,7 @@
 ## Phase 1 — shared foundation
 
 - [x] 1.1 Establish the minimal application foundation and environment boundaries.
-- [x] 1.2 Implement accessible typography, brand-aligned color, spacing, buttons, links, container, grid, and responsive primitives; Exo webfont integration remains gated on approved font assets.
+- [x] 1.2 Implement accessible typography, brand-aligned color, spacing, buttons, links, container, grid, and responsive primitives; self-host Exo from the current public brand site.
 - [ ] 1.3 Add route metadata, canonical URLs, robots, sitemap, OG defaults, breadcrumbs, and JSON-LD utilities.
 - [ ] 1.4 Add content interfaces and the no-unsupported-claims review rule.
 - [ ] 1.5 Add non-PII analytics event names and consent handling.

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const geist = localFont({ src: "../../public/fonts/geist-latin.woff2", display: "swap", variable: "--font-geist" });
+const exo = localFont({ src: "../../public/fonts/exo-latin-variable.woff2", weight: "400 900", display: "swap", variable: "--font-exo" });
 
 const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL;
 if (process.env.NODE_ENV === "production" && !configuredOrigin) throw new Error("NEXT_PUBLIC_SITE_URL must be set to the approved canonical origin before production build.");
@@ -14,8 +14,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: "Chargerrr", title: "Chargerrr | Charge Anywhere. Drive Everywhere.", description: "EV charging infrastructure planning for residential, commercial, fleet, and enterprise sites." },
   twitter: { card: "summary_large_image", title: "Chargerrr | Charge Anywhere. Drive Everywhere.", description: "EV charging infrastructure planning for sites across India." },
+  icons: { icon: "/chargerrr-mark.png" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-IN" suppressHydrationWarning className={geist.variable} data-scroll-behavior="smooth"><body>{children}</body></html>;
+  return <html lang="en-IN" suppressHydrationWarning className={exo.variable} data-scroll-behavior="smooth"><body>{children}</body></html>;
 }

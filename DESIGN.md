@@ -38,7 +38,7 @@ Use black and blue for authority, green and cyan for calm supporting surfaces, a
 
 ## Typography
 
-- Primary family: Exo from the supplied brand guideline. The current implementation uses a local Geist fallback until approved Exo webfont files are supplied.
+- Primary family: self-hosted Exo variable font from the public Chargerrr site, licensed under SIL OFL. Hindi text falls back when a glyph is not present in the Latin subset.
 - Display/headings: Exo Black, with weight 800–900 and tight but readable tracking.
 - Subheads: Exo Bold, weight 700.
 - Body: Exo Regular, weight 400, `1.5–1.65` line-height.
@@ -97,6 +97,7 @@ Breakpoints and behavior:
 - Use approved charger photography/renders and infrastructure imagery only.
 - Prefer real, contextually relevant site imagery over generic stock. Do not publish unapproved OEM logos or product renders.
 - Icons should be simple, consistent and paired with text where meaning matters.
+- Logo lockup: use the public site's transparent C mark with the Exo Black `Chargerrr` wordmark. Header uses a 36px mark, 20px wordmark and 10px gap; footer uses a 40px mark. Use the dark mark on light surfaces and the live site's invert treatment with light text on dark surfaces. Keep the mark's internal transparent clear space.
 - Illustrations should be restrained, geometric and infrastructural rather than playful.
 - Target aspect ratios: hero 16:9 or wide 3:2; card media 4:3; product image 1:1; OG image 1.91:1.
 - Use `next/image` or the project’s approved equivalent, responsive sizes, modern formats and meaningful alt text. Decorative images must be empty-alt and not carry essential content.

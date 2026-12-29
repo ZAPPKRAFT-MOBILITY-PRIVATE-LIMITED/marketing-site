@@ -75,7 +75,7 @@ Deliver a responsive, accessible, search-first public website foundation with:
 - Until lead persistence and abuse controls are confirmed, the site must collect no enquiry data and must not show a submission success state. Current contact, partner, privacy, and catalogue pages are honest placeholders; they do not satisfy final content or lead-flow acceptance.
 - The reference image is visual direction only. Its charger specs, multi-OEM, pan-India, pricing, and delivery claims remain unverified and must not appear as facts.
 - Production build requires `NEXT_PUBLIC_SITE_URL` set to the approved canonical origin so metadata and sitemap cannot point at a guessed domain.
-- Brand alignment: `docs/brand-guidelines.md` records the supplied PDF’s approved tagline, mission, vision, values, palette and Exo typography. The final logo asset and Exo webfont files remain required inputs; the website must not invent either.
+- Brand alignment: `docs/brand-guidelines.md` records the supplied PDF’s approved tagline, mission, vision, values and palette. The current public site's logo mark and licensed Exo font are now included locally.
 
 ## Rollback
 

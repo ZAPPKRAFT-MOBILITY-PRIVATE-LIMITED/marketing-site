@@ -29,7 +29,7 @@ Reference review: VoltRoute uses an explicit charging-directory headline, dense 
 
 Implementation follow-up: the landing page now leads with the site as the planning unit, offers four audience guides, adds three planning principles, shows the five-step deployment path, and answers contact/catalogue availability directly. Shared scroll reveal was removed so content cannot disappear after hydration. No approved charger photo or product claim was introduced.
 
-Brand follow-up: the supplied Brand Guidelines PDF is recorded in `docs/brand-guidelines.md`; the temporary text wordmark remains until the approved vector logo and Exo webfont assets are supplied.
+Brand follow-up: the horizontal logo lockup and Exo font from the current public Chargerrr site are integrated in the header, footer, and app icon, with the live site's light/dark mark treatment.
 
 Google's [AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) recommends foundational search practices, accessible valuable content, and technical eligibility; it says structured data and AI text files are not required for its generative search and Google ignores llms.txt. Google's [structured data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies) require markup to represent visible content. Design patterns here are derived from the local `frontend-design-direction` skill and the observed site: a clear first viewport, domain-specific imagery, restrained palette, coherent typography and usable responsive controls. External competitor search failed due to service quota; this is not a verified competitor benchmark.
 

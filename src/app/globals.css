@@ -36,14 +36,14 @@
   --color-yellow: var(--yellow);
   --color-teal: var(--teal);
   --color-paper: var(--paper);
-  --font-sans: var(--font-geist);
+  --font-sans: var(--font-exo);
   --radius-brand-card: var(--radius-card-value);
   --shadow-soft: var(--shadow);
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Exo", var(--font-geist), Geist, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-exo), Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: none; }
 button, a, summary { touch-action: manipulation; }
@@ -53,8 +53,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .skip:focus { transform: none; }
 .site-header { position: sticky; z-index: 50; top: 0; height: 82px; background: rgb(247 248 243 / 86%); border-bottom: 1px solid rgb(220 229 221 / 72%); backdrop-filter: blur(16px); }
 .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-family: "Exo", var(--font-geist), Geist, Arial, sans-serif; font-size: 19px; font-weight: 850; letter-spacing: .02em; white-space: nowrap; }
-.brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 12px; background: var(--green); color: var(--teal); font-size: 23px; line-height: 1; }
+.brand { display: inline-flex; align-items: center; flex: 0 0 auto; gap: 10px; color: var(--ink); font-family: var(--font-exo), Arial, sans-serif; font-size: 20px; font-weight: 900; letter-spacing: -.025em; line-height: 1; white-space: nowrap; }
+.brand-logo { display: block; width: 36px; height: 36px; flex: 0 0 36px; object-fit: contain; }
 .nav-links { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); font-size: 13px; font-weight: 620; color: #35514a; }
 .nav-links a:not(.button) { transition: none; }
 .nav-links a:not(.button):hover { color: #57923e; }
@@ -128,6 +128,7 @@ h1, h2, h3, p { margin-top: 0; }
 .footer { padding: 46px 0 28px; background: #0c2d28; color: #f5f7ef; }
 .footer-top { display: flex; align-items: start; justify-content: space-between; gap: 40px; padding-bottom: 42px; }
 .footer .brand { color: #f5f7ef; }
+.footer .brand-logo { width: 40px; height: 40px; flex-basis: 40px; filter: invert(1); }
 .footer-copy { max-width: 330px; margin-top: 15px; color: #adc0b5; font-size: 13px; line-height: 1.65; }
 .footer-links { display: grid; grid-template-columns: repeat(2, auto); gap: 14px 46px; color: #d5e0d9; font-size: 13px; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 22px; border-top: 1px solid #ffffff25; color: #9fb3a7; font-size: 11px; }
@@ -154,8 +155,7 @@ h1, h2, h3, p { margin-top: 0; }
   html { scroll-padding-top: 76px; }
   .wrap { width: calc(100% - 36px); }
   .site-header { height: 70px; }
-  .brand { font-size: 17px; }
-  .brand-mark { width: 32px; height: 32px; }
+  .brand { font-size: 19px; }
   .nav { gap: 12px; }
   .nav-links { gap: 10px; }
   .nav-links > .button { min-height: 43px; padding: 0 13px; font-size: 12px; }
@@ -467,7 +467,7 @@ h1, h2, h3, p { margin-top: 0; }
 .eyebrow:before { background: var(--green-deep); }
 .solution-card:first-child { background: rgb(150 200 128 / 28%); }
 .solution-card:nth-child(3) { background: rgb(153 212 223 / 28%); }
-.solution-card h3, .principle h3, .process-line strong { font-family: "Exo", var(--font-geist), Geist, Arial, sans-serif; }
+.solution-card h3, .principle h3, .process-line strong { font-family: var(--font-exo), Arial, sans-serif; }
 
 @media (max-width: 640px) {
   .contact-form-wrap { margin-top: 58px; }

@@ -23,10 +23,12 @@ Source reviewed: `/Users/ashishverma/Downloads/Brand_Guideline_21 (1).pdf` (`Bra
 
 ## Usage rules
 
-- Preserve approved logo proportions and clear space when the final logo asset is supplied.
+- Use the horizontal lockup shown on the current public site: the supplied dark C-shaped mark beside the `Chargerrr` wordmark in Exo Black.
+- Preserve the mark's transparent clear space in `public/chargerrr-mark.png`. The current site uses a 36px mark and 20px wordmark in its header; the footer mark is 40px.
 - Do not redraw, distort, recolour, add effects to or place competing elements inside the logo clear zone.
 - Do not invent partner marks, product marks or logo variations.
-- The current repository has no approved vector logo asset. Until one is supplied, use the plain `CHARGERRR` wordmark as a temporary text treatment and do not describe the lightning symbol as the logo.
+- Match the live site's light/dark treatment: dark mark and text on light surfaces; invert the transparent mark and use the light text color on dark surfaces.
+- `public/fonts/exo-latin-variable.woff2` is the self-hosted Exo font used by the public site; its SIL Open Font License is stored beside it.
 - Apply the palette with accessibility checks. Yellow and lime are accents, not default small-text colours; blue and black are preferred for strong text contrast.
 
 ## Website interpretation

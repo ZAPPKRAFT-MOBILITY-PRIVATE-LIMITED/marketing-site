@@ -7,12 +7,12 @@ The public website SHALL use the approved Chargerrr brand guidance recorded in `
 #### Scenario: A public page renders brand identity
 
 - **WHEN** a visitor views an indexable public route
-- **THEN** the page uses the approved Chargerrr palette and tagline where relevant, preserves logo clear-space rules, uses Exo when approved webfont assets are available, and falls back without misrepresenting an unapproved logo asset
+- **THEN** the page uses the approved Chargerrr palette and tagline where relevant, renders the current public site's horizontal logo lockup with its clear space, and uses the self-hosted Exo font
 
-#### Scenario: A brand asset is unavailable
+#### Scenario: The approved font files are unavailable
 
-- **WHEN** the approved vector logo or Exo webfont is not present in the repository
-- **THEN** the site uses a clearly temporary text wordmark/local font fallback and does not publish the invented lightning glyph as the official logo
+- **WHEN** approved Exo webfont files are not present in the repository
+- **THEN** the site uses its local font fallback while retaining the approved logo asset
 
 ### Requirement: Establish a staged public web foundation
 

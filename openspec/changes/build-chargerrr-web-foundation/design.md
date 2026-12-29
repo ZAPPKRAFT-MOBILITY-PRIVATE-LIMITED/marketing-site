@@ -13,9 +13,9 @@
 
 - Source: `docs/brand-guidelines.md`, derived from the supplied `Brand_Guideline_21 (1).pdf`.
 - Tagline: `Charge Anywhere. Drive Everywhere.`
-- Typography: Exo Black headlines, Exo Bold subheads, Exo Regular body copy. The current local Geist font is a temporary fallback until approved Exo webfont files are supplied.
+- Typography: self-hosted Exo variable font for Exo Black headlines, Exo Bold subheads and Exo Regular body copy.
 - Colours: `#96C880`, `#CFD600`, `#F2E500`, `#99D4DF`, `#004899`, `#1D1D1B`.
-- Logo: use the approved asset and clear space when supplied. Until then, use a plain text wordmark; do not treat the existing lightning glyph as an official logo.
+- Logo: use the current public site's horizontal lockup: `public/chargerrr-mark.png` beside the Exo Black `Chargerrr` wordmark. Preserve its clear space and use the site's dark-mark/light-mark treatment by surface.
 
 ## Architecture
 

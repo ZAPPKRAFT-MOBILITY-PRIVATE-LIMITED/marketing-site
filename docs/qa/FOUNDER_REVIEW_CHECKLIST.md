@@ -2,8 +2,8 @@
 
 ## Brand and content
 
-- [ ] Official C-shaped logo asset supplied and applied.
-- [ ] Exo font files supplied and approved.
+- [x] Current public site's C-shaped logo mark and horizontal wordmark applied in light and dark surfaces.
+- [x] Exo font from the public Chargerrr site self-hosted under its SIL OFL license.
 - [ ] Hindi typography reviewed by a native speaker.
 - [ ] Product, partner, company and contact claims approved.
 
